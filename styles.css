@@ -787,6 +787,7 @@ h4 {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
 /* ===================================
    ACCESSIBILITY
    =================================== */
@@ -810,6 +811,7 @@ h4 {
 
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -818,7 +820,7 @@ h4 {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-    
+
     .floating-jewelry {
         animation: none;
     }
@@ -830,9 +832,9 @@ h4 {
 /* Subtle texture on dark sections */
 .parallax-interlude,
 .footer {
-    background-image: 
-        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
     background-size: 50px 50px;
 }
 
@@ -865,6 +867,7 @@ button:focus {
         opacity: 0;
         transform: scale(0.9);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -907,7 +910,7 @@ button:focus {
 
 /* 1. HERO SECTION - Replace floating emojis with background image */
 .hero {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/hero_jewelry_hand_1765912781358.png');
+    background-image: url('images/hero.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -920,19 +923,112 @@ button:focus {
 
 /* 2. FEATURED COLLECTIONS - Replace emoji with product photos */
 .featured-card:nth-child(1) .featured-image {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/signature_rings_product_1765912800119.png');
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+;
     background-size: cover;
     background-position: center;
 }
 
 .featured-card:nth-child(2) .featured-image {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/elegant_necklace_product_1765912819353.png');
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+;
     background-size: cover;
     background-position: center;
 }
 
 .featured-card:nth-child(3) .featured-image {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/diamond_earrings_product_1765912852613.png');
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+;
     background-size: cover;
     background-position: center;
 }
@@ -944,7 +1040,38 @@ button:focus {
 
 /* 3. PARALLAX BACKGROUND - Workshop craftsmanship */
 .parallax-bg {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/workshop_craftsmanship_bg_1765912870132.png');
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+;
     background-size: cover;
     background-position: center;
     filter: brightness(0.5);
@@ -956,43 +1083,260 @@ button:focus {
 }
 
 .collection-item:nth-child(1) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_rings_grid_1765912887133.png');
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+;
     background-size: cover;
     background-position: center;
 }
 
 .collection-item:nth-child(2) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_necklaces_grid_1765912917089.png');
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+;
     background-size: cover;
     background-position: center;
 }
 
 .collection-item:nth-child(3) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_bracelets_grid_1765912935375.png');
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+;
     background-size: cover;
     background-position: center;
 }
 
 .collection-item:nth-child(4) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_earrings_grid_1765913063912.png');
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+;
     background-size: cover;
     background-position: center;
 }
 
 .collection-item:nth-child(5) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_bridal_grid_1765913081199.png');
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+;
     background-size: cover;
     background-position: center;
 }
 
 .collection-item:nth-child(6) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_gifts_grid_1765913100692.png');
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+;
     background-size: cover;
     background-position: center;
 }
 
 .collection-item:nth-child(7) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_bands_grid_1765913119566.png');
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+;
     background-size: cover;
     background-position: center;
 }
@@ -1005,7 +1349,7 @@ button:focus {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
     z-index: 1;
     transition: opacity 0.3s ease;
 }
@@ -1023,7 +1367,38 @@ button:focus {
 
 /* 5. FOOTER BACKGROUND - Luxury texture */
 .footer {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/footer_background_texture_1765913137354.png');
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+;
     background-size: cover;
     background-position: center;
     background-blend-mode: overlay;
@@ -1135,8 +1510,8 @@ body {
 .footer-contact {
     margin: 40px 0;
     padding: 30px 0;
-    border-top: 1px solid rgba(255,255,255,0.2);
-    border-bottom: 1px solid rgba(255,255,255,0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .footer-location,
@@ -1161,14 +1536,14 @@ body {
 .footer-note {
     font-size: 12px;
     font-style: italic;
-    color: rgba(255,255,255,0.6);
+    color: rgba(255, 255, 255, 0.6);
     margin-top: 15px;
 }
 
 /* Footer copyright */
 .footer-copyright {
     font-size: 13px;
-    color: rgba(255,255,255,0.7);
+    color: rgba(255, 255, 255, 0.7);
     margin-top: 30px;
     letter-spacing: 1px;
 }
@@ -1181,11 +1556,13 @@ body {
 
 /* Adjust section spacing per design notes */
 .featured-collections {
-    padding-top: 60px; /* Reduced from 80px */
+    padding-top: 60px;
+    /* Reduced from 80px */
 }
 
 .parallax-interlude {
-    padding: 100px 20px; /* Increased for editorial breathing room */
+    padding: 100px 20px;
+    /* Increased for editorial breathing room */
 }
 
 /* ===================================
@@ -1194,21 +1571,145 @@ body {
 
 /* Update hero background to new American image */
 .hero {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/hero_american_hand_jewelry_1765914105139.png') !important;
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+ !important;
 }
 
 /* Update featured collection product images */
 .featured-card:nth-child(1) .featured-image {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/american_signature_rings_1765914125450.png') !important;
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+ !important;
 }
 
 .featured-card:nth-child(2) .featured-image {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/american_necklace_product_1765914145300.png') !important;
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+ !important;
 }
 
 /* Update bridal grid image */
 .collection-item:nth-child(5) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/american_bridal_grid_1765914190497.png') !important;
+    background-image: 
+    param($match)
+    $filename = Split-Path $match.Value -Leaf
+    $filename = $filename -replace "'", ""
+    
+    # Map old filenames to new ones
+    $mapping = @{
+        'hero_american_hand_jewelry_1765914105139.png' = 'hero.png'
+        'hero_jewelry_hand_1765912781358.png' = 'hero.png'
+        'american_signature_rings_1765914125450.png' = 'rings.png'
+        'signature_rings_product_1765912800119.png' = 'rings.png'
+        'american_necklace_product_1765914145300.png' = 'necklaces.png'
+        'elegant_necklace_product_1765912819353.png' = 'necklaces.png'
+        'diamond_earrings_product_1765912852613.png' = 'earrings.png'
+        'workshop_craftsmanship_bg_1765912870132.png' = 'workshop.png'
+        'collection_rings_grid_1765912887133.png' = 'grid-rings.png'
+        'collection_necklaces_grid_1765912917089.png' = 'grid-necklaces.png'
+        'collection_bracelets_grid_1765912935375.png' = 'grid-bracelets.png'
+        'collection_earrings_grid_1765913063912.png' = 'grid-earrings.png'
+        'collection_bridal_grid_1765913081199.png' = 'grid-bridal.png'
+        'american_bridal_grid_1765914190497.png' = 'grid-bridal.png'
+        'collection_gifts_grid_1765913100692.png' = 'grid-gifts.png'
+        'collection_bands_grid_1765913119566.png' = 'grid-bands.png'
+        'footer_background_texture_1765913137354.png' = 'footer-texture.png'
+    }
+    
+    if ($mapping.ContainsKey($filename)) {
+        "url('images/$($mapping[$filename])')"
+    } else {
+        $match.Value
+    }
+ !important;
 }
 
 /* ===================================
@@ -1235,11 +1736,11 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to right, 
-        rgba(0, 0, 0, 0.75) 0%, 
-        rgba(0, 0, 0, 0.45) 40%, 
-        rgba(0, 0, 0, 0.15) 70%, 
-        transparent 100%);
+    background: linear-gradient(to right,
+            rgba(0, 0, 0, 0.75) 0%,
+            rgba(0, 0, 0, 0.45) 40%,
+            rgba(0, 0, 0, 0.15) 70%,
+            transparent 100%);
     z-index: 1;
     pointer-events: none;
 }
@@ -1336,10 +1837,10 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at center, 
-        rgba(0, 0, 0, 0.78) 0%, 
-        rgba(0, 0, 0, 0.68) 50%, 
-        rgba(0, 0, 0, 0.55) 100%) !important;
+    background: radial-gradient(circle at center,
+            rgba(0, 0, 0, 0.78) 0%,
+            rgba(0, 0, 0, 0.68) 50%,
+            rgba(0, 0, 0, 0.55) 100%) !important;
     z-index: 1;
 }
 
@@ -1432,67 +1933,68 @@ body {
 /* ========== TABLET RESPONSIVE (768px - 1199px) ========== */
 
 @media (min-width: 768px) and (max-width: 1199px) {
+
     /* Hero - Tablet */
     .hero-eyebrow {
         font-size: 10px;
         letter-spacing: 2px;
         margin-bottom: 16px;
     }
-    
+
     .hero-headline {
         font-size: 42px !important;
         line-height: 1.2 !important;
         max-width: 560px;
         margin-bottom: 24px !important;
     }
-    
+
     .hero-subtext {
         font-size: 16px !important;
         line-height: 1.6 !important;
         max-width: 500px;
         margin-bottom: 30px !important;
     }
-    
+
     .cta-button {
         font-size: 12px !important;
         padding: 14px 38px !important;
     }
-    
+
     .hero-secondary {
         font-size: 12px;
         max-width: 450px;
         margin-top: 18px;
     }
-    
+
     /* Parallax - Tablet */
     .parallax-interlude {
         padding: 80px 20px !important;
     }
-    
+
     .parallax-content {
         padding: 40px 30px;
         max-width: 680px !important;
     }
-    
+
     .parallax-title {
         font-size: 38px !important;
         line-height: 1.25 !important;
         margin-bottom: 28px !important;
     }
-    
+
     .parallax-lead {
         font-size: 17px;
         line-height: 1.65;
         max-width: 640px;
         margin-bottom: 20px;
     }
-    
+
     .parallax-content p {
         font-size: 15px !important;
         line-height: 1.7 !important;
         max-width: 640px;
     }
-    
+
     .parallax-bullets li {
         font-size: 14px;
         line-height: 1.75;
@@ -1503,95 +2005,96 @@ body {
 /* ========== MOBILE RESPONSIVE (max-width: 767px) ========== */
 
 @media (max-width: 767px) {
+
     /* Hero - Mobile */
     .hero {
         text-align: center !important;
         justify-content: center !important;
         padding: 100px 20px 60px !important;
     }
-    
+
     /* Hero gradient - bottom to top on mobile */
     .hero::before {
-        background: linear-gradient(to top, 
-            rgba(0, 0, 0, 0.80) 0%, 
-            rgba(0, 0, 0, 0.50) 50%, 
-            rgba(0, 0, 0, 0.20) 100%) !important;
+        background: linear-gradient(to top,
+                rgba(0, 0, 0, 0.80) 0%,
+                rgba(0, 0, 0, 0.50) 50%,
+                rgba(0, 0, 0, 0.20) 100%) !important;
     }
-    
+
     .hero-content {
         max-width: 90% !important;
         margin: 0 auto;
     }
-    
+
     .hero-eyebrow {
         font-size: 9px;
         letter-spacing: 1.5px;
         margin-bottom: 12px;
     }
-    
+
     .hero-headline {
         font-size: 28px !important;
         line-height: 1.2 !important;
         max-width: 100%;
         margin-bottom: 20px !important;
     }
-    
+
     .hero-subtext {
         font-size: 14px !important;
         line-height: 1.6 !important;
         max-width: 100%;
         margin-bottom: 24px !important;
     }
-    
+
     .cta-button {
         font-size: 11px !important;
         padding: 13px 32px !important;
         letter-spacing: 1.5px !important;
     }
-    
+
     .hero-secondary {
         font-size: 11px;
         line-height: 1.5;
         max-width: 85%;
         margin: 16px auto 0;
     }
-    
+
     /* Parallax - Mobile */
     .parallax-interlude {
         padding: 60px 20px !important;
         min-height: 50vh;
     }
-    
+
     .parallax-content {
         padding: 30px 24px;
         max-width: 90% !important;
     }
-    
+
     .parallax-title {
         font-size: 30px !important;
         line-height: 1.3 !important;
         letter-spacing: 1px !important;
         margin-bottom: 24px !important;
     }
-    
+
     .parallax-lead {
         font-size: 16px;
         line-height: 1.6;
         max-width: 100%;
         margin-bottom: 18px;
     }
-    
+
     .parallax-content p {
         font-size: 14px !important;
         line-height: 1.7 !important;
         max-width: 100%;
         margin-bottom: 24px;
     }
-    
+
     .parallax-bullets {
         max-width: 100%;
     }
-    
+
     .parallax-bullets li {
         font-size: 13px;
         line-height: 1.75;
@@ -1644,7 +2147,7 @@ body {
         min-height: 90vh !important;
         padding: 60px 20px !important;
     }
-    
+
     .parallax-content {
         padding: 30px 24px;
         max-width: 90% !important;
@@ -1657,7 +2160,7 @@ body {
         min-height: 85vh !important;
         padding: 80px 20px !important;
     }
-    
+
     .parallax-content {
         padding: 40px 30px;
         max-width: 680px !important;
@@ -1742,11 +2245,11 @@ body {
     .story-banner {
         padding: 60px 40px;
     }
-    
+
     .story-banner-title {
         font-size: 36px;
     }
-    
+
     .story-banner-text {
         font-size: 16px;
     }
@@ -1756,24 +2259,24 @@ body {
     .story-banner {
         padding: 50px 30px;
     }
-    
+
     .story-banner-eyebrow {
         font-size: 10px;
         letter-spacing: 2px;
         margin-bottom: 15px;
     }
-    
+
     .story-banner-title {
         font-size: 28px;
         letter-spacing: 1px;
         margin-bottom: 20px;
     }
-    
+
     .story-banner-text {
         font-size: 15px;
         line-height: 1.6;
     }
-    
+
     /* Hide eBay link on mobile if nav menu is hidden */
     .nav-menu {
         display: none;
@@ -1917,20 +2420,20 @@ body {
         padding: 60px 20px;
         min-height: 65vh;
     }
-    
+
     .care-content {
         padding: 40px 35px;
         max-width: 600px;
     }
-    
+
     .care-title {
         font-size: 34px;
     }
-    
+
     .care-subheading {
         font-size: 18px;
     }
-    
+
     .care-bullets li {
         font-size: 14px;
     }
@@ -1941,34 +2444,34 @@ body {
         padding: 50px 20px;
         min-height: 60vh;
     }
-    
+
     .care-content {
         padding: 30px 24px;
         max-width: 90%;
     }
-    
+
     .care-title {
         font-size: 26px;
         letter-spacing: 1px;
         margin-bottom: 18px;
     }
-    
+
     .care-subheading {
         font-size: 17px;
         margin-bottom: 24px;
     }
-    
+
     .care-bullets li {
         font-size: 13px;
         line-height: 1.75;
         padding-left: 20px;
         margin-bottom: 14px;
     }
-    
+
     .grid-cta {
         margin-top: 40px;
     }
-    
+
     .grid-cta-text {
         font-size: 13px;
         max-width: 90%;
