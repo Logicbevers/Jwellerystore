@@ -923,19 +923,19 @@ button:focus {
 
 /* 2. FEATURED COLLECTIONS - Replace emoji with product photos */
 .featured-card:nth-child(1) .featured-image {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/signature_rings_product_1765912800119.png');
+    background-image: url('images/rings.png');
     background-size: cover;
     background-position: center;
 }
 
 .featured-card:nth-child(2) .featured-image {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/elegant_necklace_product_1765912819353.png');
+    background-image: url('images/necklaces.png');
     background-size: cover;
     background-position: center;
 }
 
 .featured-card:nth-child(3) .featured-image {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/diamond_earrings_product_1765912852613.png');
+    background-image: url('images/earrings.png');
     background-size: cover;
     background-position: center;
 }
@@ -947,7 +947,7 @@ button:focus {
 
 /* 3. PARALLAX BACKGROUND - Workshop craftsmanship */
 .parallax-bg {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/workshop_craftsmanship_bg_1765912870132.png');
+    background-image: url('images/workshop.png');
     background-size: cover;
     background-position: center;
     filter: brightness(0.5);
@@ -959,43 +959,43 @@ button:focus {
 }
 
 .collection-item:nth-child(1) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_rings_grid_1765912887133.png');
+    background-image: url('images/grid-rings.png');
     background-size: cover;
     background-position: center;
 }
 
 .collection-item:nth-child(2) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_necklaces_grid_1765912917089.png');
+    background-image: url('images/grid-necklaces.png');
     background-size: cover;
     background-position: center;
 }
 
 .collection-item:nth-child(3) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_bracelets_grid_1765912935375.png');
+    background-image: url('images/grid-bracelets.png');
     background-size: cover;
     background-position: center;
 }
 
 .collection-item:nth-child(4) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_earrings_grid_1765913063912.png');
+    background-image: url('images/grid-earrings.png');
     background-size: cover;
     background-position: center;
 }
 
 .collection-item:nth-child(5) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_bridal_grid_1765913081199.png');
+    background-image: url('images/grid-bridal.png');
     background-size: cover;
     background-position: center;
 }
 
 .collection-item:nth-child(6) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_gifts_grid_1765913100692.png');
+    background-image: url('images/grid-gifts.png');
     background-size: cover;
     background-position: center;
 }
 
 .collection-item:nth-child(7) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/collection_bands_grid_1765913119566.png');
+    background-image: url('images/grid-bands.png');
     background-size: cover;
     background-position: center;
 }
@@ -1026,7 +1026,7 @@ button:focus {
 
 /* 5. FOOTER BACKGROUND - Luxury texture */
 .footer {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/footer_background_texture_1765913137354.png');
+    background-image: url('images/footer-texture.png');
     background-size: cover;
     background-position: center;
     background-blend-mode: overlay;
@@ -1199,21 +1199,21 @@ body {
 
 /* Update hero background to new American image */
 .hero {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/hero_american_hand_jewelry_1765914105139.png') !important;
+    background-image: url('images/hero.png') !important;
 }
 
 /* Update featured collection product images */
 .featured-card:nth-child(1) .featured-image {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/american_signature_rings_1765914125450.png') !important;
+    background-image: url('images/rings.png') !important;
 }
 
 .featured-card:nth-child(2) .featured-image {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/american_necklace_product_1765914145300.png') !important;
+    background-image: url('images/necklaces.png') !important;
 }
 
 /* Update bridal grid image */
 .collection-item:nth-child(5) {
-    background-image: url('C:/Users/dell/.gemini/antigravity/brain/1ad321af-f8a5-4a6d-b40c-b351ddd2aec6/american_bridal_grid_1765914190497.png') !important;
+    background-image: url('images/grid-bridal.png') !important;
 }
 
 /* ===================================
